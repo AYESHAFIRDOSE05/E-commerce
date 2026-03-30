@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore Pro - Premium E-Commerce</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        .cart-badge-hidden {
+            display: none;
+        }
+        .premium-collection-title {
+            color: var(--primary-dark);
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar with Cart Badge -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">TechStore Pro</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <button class="btn btn-outline-light position-relative me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        🛒 Cart
+                        <span id="cartBadge" class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill cart-badge-hidden">
+                            0
+                        </span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Product Grid Container -->
+    <div class="container my-5">
+        <div class="row">
+            <h1 class="text-center mb-5 fw-bold premium-collection-title">Premium Tech Collection</h1>
+            <!-- Product cards will be injected here dynamically -->
+            <div id="productGrid" class="row"></div>
+        </div>
+    </div>
+
+    <!-- Cart Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold">Shopping Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cartItemsContainer">
+                <!-- Cart items will be injected here dynamically -->
+                <p class="text-center text-muted py-4">Your cart is empty</p>
+            </div>
+            <div class="mt-4 p-3 bg-light rounded">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fs-5 fw-bold">Grand Total:</span>
+                    <span id="grandTotal" class="total-price">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn btn-success btn-checkout w-100 disabled" disabled>
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 bg-success text-white">
+                    <h5 class="modal-title">✅ Order Placed Successfully!</h5>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    </div>
+                    <p class="fs-5 fw-medium text-success">Thank you for your purchase!</p>
+                    <p class="text-muted">Your order has been confirmed and will be processed shortly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js"></script>
+</body>
+</html>
